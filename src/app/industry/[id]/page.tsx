@@ -5,7 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ArrowLeft, DollarSign, Sparkles, Briefcase, Building2 } from 'lucide-react';
 import Link from 'next/link';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line, PieChart, Pie, Cell } from 'recharts';
 
 // 行业基础数据
 const industries: Record<string, any> = {
@@ -15,7 +15,10 @@ const industries: Record<string, any> = {
     revenue: 1250,
     yoy: 24.5,
     qoq: 8.2,
-    category: 'star'
+    category: 'star',
+    maxDimension: '用户构成',
+    maxDimensionValue: '老用户',
+    costExplanation: '老用户贡献72%收入，由于用户粘性强、复购率高，获客成本下降8.5%，转化成本下降12.3%。但为维持老用户活跃度，运营成本上升5.2%。渠道成本因精准投放策略优化下降3.8%。'
   },
   '2': {
     id: 2,
@@ -23,7 +26,10 @@ const industries: Record<string, any> = {
     revenue: 980,
     yoy: 12.3,
     qoq: 5.1,
-    category: 'cashcow'
+    category: 'cashcow',
+    maxDimension: '城市分布',
+    maxDimensionValue: '一线城市',
+    costExplanation: '一线城市贡献45%收入，由于一线城市人力成本高、监管要求严，获客成本和运营成本相对较高。但一线城市客单价高，整体转化成本下降。渠道成本因数字化渗透率提升而降低。'
   },
   '3': {
     id: 3,
@@ -31,7 +37,10 @@ const industries: Record<string, any> = {
     revenue: 850,
     yoy: 18.7,
     qoq: 6.8,
-    category: 'star'
+    category: 'star',
+    maxDimension: '业务构成',
+    maxDimensionValue: '核心业务',
+    costExplanation: '核心业务贡献52%收入，由于医疗业务专业性强，获客成本较高但转化率高。运营成本因合规要求上升，渠道成本因口碑传播下降。整体成本结构优化。'
   },
   '4': {
     id: 4,
@@ -39,7 +48,10 @@ const industries: Record<string, any> = {
     revenue: 420,
     yoy: 5.2,
     qoq: -2.3,
-    category: 'dog'
+    category: 'dog',
+    maxDimension: '用户构成',
+    maxDimensionValue: '老用户',
+    costExplanation: '老用户贡献较高，但由于行业政策调整，获客成本上升。为维持老用户留存，运营成本增加。渠道成本因政策限制下降。整体成本压力较大。'
   },
   '5': {
     id: 5,
@@ -47,7 +59,10 @@ const industries: Record<string, any> = {
     revenue: 680,
     yoy: 8.5,
     qoq: 3.1,
-    category: 'cashcow'
+    category: 'cashcow',
+    maxDimension: '城市分布',
+    maxDimensionValue: '一线城市',
+    costExplanation: '一线城市贡献45%，但制造业向三四线城市转移，一线城市获客成本下降。运营成本因自动化提升下降，渠道成本稳定。'
   },
   '6': {
     id: 6,
@@ -55,7 +70,10 @@ const industries: Record<string, any> = {
     revenue: 320,
     yoy: 35.2,
     qoq: 12.5,
-    category: 'star'
+    category: 'star',
+    maxDimension: '业务构成',
+    maxDimensionValue: '核心业务',
+    costExplanation: '核心业务贡献52%，由于新能源行业处于高速发展期，获客成本下降。运营成本因规模效应下降，渠道成本因政策支持下降。整体成本结构优化。'
   },
   '7': {
     id: 7,
@@ -63,7 +81,10 @@ const industries: Record<string, any> = {
     revenue: 550,
     yoy: 3.8,
     qoq: 1.2,
-    category: 'dog'
+    category: 'dog',
+    maxDimension: '城市分布',
+    maxDimensionValue: '一线城市',
+    costExplanation: '一线城市贡献45%，但由于消费降级，获客成本上升。运营成本因人工成本上升，渠道成本因竞争加剧上升。整体成本压力较大。'
   },
   '8': {
     id: 8,
@@ -71,7 +92,10 @@ const industries: Record<string, any> = {
     revenue: 780,
     yoy: -5.3,
     qoq: -8.7,
-    category: 'dog'
+    category: 'dog',
+    maxDimension: '业务构成',
+    maxDimensionValue: '核心业务',
+    costExplanation: '核心业务贡献52%，但由于行业下行，获客成本大幅上升。运营成本因项目减少下降，渠道成本因需求萎缩下降。'
   },
   '9': {
     id: 9,
@@ -79,7 +103,10 @@ const industries: Record<string, any> = {
     revenue: 390,
     yoy: 14.6,
     qoq: 4.5,
-    category: 'cashcow'
+    category: 'cashcow',
+    maxDimension: '城市分布',
+    maxDimensionValue: '一线城市',
+    costExplanation: '一线城市贡献45%，由于物流网络成熟，获客成本下降。运营成本因油价波动上升，渠道成本因数字化下降。'
   },
   '10': {
     id: 10,
@@ -87,7 +114,10 @@ const industries: Record<string, any> = {
     revenue: 280,
     yoy: 45.8,
     qoq: 18.3,
-    category: 'star'
+    category: 'star',
+    maxDimension: '用户构成',
+    maxDimensionValue: '老用户',
+    costExplanation: '老用户贡献72%，由于AI技术专业性强，客户粘性高，获客成本下降。运营成本因技术研发投入上升，渠道成本因行业热度下降。'
   },
 };
 
@@ -107,22 +137,22 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
 
   // 维度拆分数据
   const userNewOldData = [
-    { type: '新用户', value: 35, contribution: 28, isMax: false },
-    { type: '老用户', value: 65, contribution: 72, isMax: true },
+    { type: '新用户', value: 35, contribution: 28, isMax: industry.maxDimension === '用户构成' && industry.maxDimensionValue === '新用户' },
+    { type: '老用户', value: 65, contribution: 72, isMax: industry.maxDimension === '用户构成' && industry.maxDimensionValue === '老用户' },
   ];
 
   const cityTierData = [
-    { tier: '一线城市', value: 32, contribution: 45, isMax: true },
-    { tier: '新一线城市', value: 28, contribution: 25, isMax: false },
-    { tier: '二线城市', value: 22, contribution: 18, isMax: false },
-    { tier: '三四线城市', value: 18, contribution: 12, isMax: false },
+    { tier: '一线城市', value: 32, contribution: 45, isMax: industry.maxDimension === '城市分布' && industry.maxDimensionValue === '一线城市' },
+    { tier: '新一线城市', value: 28, contribution: 25, isMax: industry.maxDimension === '城市分布' && industry.maxDimensionValue === '新一线城市' },
+    { tier: '二线城市', value: 22, contribution: 18, isMax: industry.maxDimension === '城市分布' && industry.maxDimensionValue === '二线城市' },
+    { tier: '三四线城市', value: 18, contribution: 12, isMax: industry.maxDimension === '城市分布' && industry.maxDimensionValue === '三四线城市' },
   ];
 
   const subIndustryData = [
-    { name: '核心业务', value: 48, contribution: 52, isMax: true },
-    { name: '衍生服务', value: 25, contribution: 23, isMax: false },
-    { name: '技术支持', value: 15, contribution: 15, isMax: false },
-    { name: '其他', value: 12, contribution: 10, isMax: false },
+    { name: '核心业务', value: 48, contribution: 52, isMax: industry.maxDimension === '业务构成' && industry.maxDimensionValue === '核心业务' },
+    { name: '衍生服务', value: 25, contribution: 23, isMax: industry.maxDimension === '业务构成' && industry.maxDimensionValue === '衍生服务' },
+    { name: '技术支持', value: 15, contribution: 15, isMax: industry.maxDimension === '业务构成' && industry.maxDimensionValue === '技术支持' },
+    { name: '其他', value: 12, contribution: 10, isMax: industry.maxDimension === '业务构成' && industry.maxDimensionValue === '其他' },
   ];
 
   const costData = [
@@ -141,11 +171,20 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
     { rank: 5, name: '头部公司E', revenue: 175, scale: '大型', growth: 21.6 },
   ];
 
-  const companyConcentration = {
-    top10: 78,
-    top20: 85,
-    top50: 92,
-  };
+  const companyPieData = [
+    { name: 'TOP 5', value: 35, color: '#1e3a5f' },
+    { name: 'TOP 6-20', value: 43, color: '#2d5a27' },
+    { name: 'TOP 21-50', value: 15, color: '#d97706' },
+    { name: '其他', value: 7, color: '#6b7280' },
+  ];
+
+  const companyBarData = [
+    { name: '公司A', revenue: 328 },
+    { name: '公司B', revenue: 295 },
+    { name: '公司C', revenue: 267 },
+    { name: '公司D', revenue: 198 },
+    { name: '公司E', revenue: 175 },
+  ];
 
   // 市场供需数据
   const marketData = [
@@ -335,7 +374,7 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
                       {costData.map((item) => (
                         <div key={item.item} className="p-4 bg-slate-50 rounded-lg">
                           <div className="text-xs text-slate-600 mb-1">{item.item}</div>
@@ -348,6 +387,18 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
                           </div>
                         </div>
                       ))}
+                    </div>
+
+                    {/* 成本变化解释 */}
+                    <div className="p-4 bg-blue-50 border border-blue-100 rounded-lg">
+                      <div className="flex items-start gap-2 mb-2">
+                        <Badge className="bg-blue-100 text-blue-800 border-blue-300 text-xs">
+                          基于贡献最大维度：{industry.maxDimension} - {industry.maxDimensionValue}
+                        </Badge>
+                      </div>
+                      <p className="text-sm text-slate-700 leading-relaxed">
+                        {industry.costExplanation}
+                      </p>
                     </div>
                   </CardContent>
                 </Card>
@@ -384,42 +435,58 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
           {/* 头部公司 */}
           <TabsContent value="companies" className="space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              {/* 左侧：头部公司数据 */}
+              {/* 左侧：图表+列表 */}
               <div className="lg:col-span-2 space-y-6">
-                {/* 付费集中度 */}
+                {/* 头部公司分布饼图 */}
                 <Card className="border-slate-200">
                   <CardHeader>
-                    <CardTitle className="text-base font-semibold text-slate-900">付费集中度</CardTitle>
+                    <CardTitle className="text-base font-semibold text-slate-900">头部公司付费分布</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="grid grid-cols-3 gap-4">
-                      <div className="p-4 bg-blue-50 rounded-lg border border-blue-100">
-                        <div className="text-xs text-blue-800 mb-2 font-medium">TOP 10</div>
-                        <div className="text-2xl font-bold text-blue-900 mb-1">{companyConcentration.top10}%</div>
-                        <div className="text-xs text-blue-700">收入占比</div>
-                      </div>
-                      <div className="p-4 bg-blue-50 rounded-lg border border-blue-100">
-                        <div className="text-xs text-blue-800 mb-2 font-medium">TOP 20</div>
-                        <div className="text-2xl font-bold text-blue-900 mb-1">{companyConcentration.top20}%</div>
-                        <div className="text-xs text-blue-700">收入占比</div>
-                      </div>
-                      <div className="p-4 bg-blue-50 rounded-lg border border-blue-100">
-                        <div className="text-xs text-blue-800 mb-2 font-medium">TOP 50</div>
-                        <div className="text-2xl font-bold text-blue-900 mb-1">{companyConcentration.top50}%</div>
-                        <div className="text-xs text-blue-700">收入占比</div>
-                      </div>
-                    </div>
-                    <div className="mt-4 p-3 bg-amber-50 border border-amber-200 rounded-lg">
-                      <div className="text-xs text-amber-800 font-medium">长尾效应显著</div>
-                      <div className="text-xs text-amber-700 mt-1">头部企业集中度持续提升</div>
-                    </div>
+                    <ResponsiveContainer width="100%" height={300}>
+                      <PieChart>
+                        <Pie
+                          data={companyPieData}
+                          cx="50%"
+                          cy="50%"
+                          innerRadius={60}
+                          outerRadius={100}
+                          paddingAngle={5}
+                          dataKey="value"
+                          label={({ name, value }) => `${name}: ${value}%`}
+                        >
+                          {companyPieData.map((entry, index) => (
+                            <Cell key={`cell-${index}`} fill={entry.color} />
+                          ))}
+                        </Pie>
+                        <Tooltip />
+                      </PieChart>
+                    </ResponsiveContainer>
                   </CardContent>
                 </Card>
 
-                {/* TOP企业排序 */}
+                {/* 头部公司收入柱状图 */}
                 <Card className="border-slate-200">
                   <CardHeader>
-                    <CardTitle className="text-base font-semibold text-slate-900">TOP 5 付费企业</CardTitle>
+                    <CardTitle className="text-base font-semibold text-slate-900">TOP 5 企业收入对比</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <ResponsiveContainer width="100%" height={300}>
+                      <BarChart data={companyBarData}>
+                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                        <XAxis dataKey="name" stroke="#64748b" fontSize={12} />
+                        <YAxis stroke="#64748b" fontSize={12} />
+                        <Tooltip />
+                        <Bar dataKey="revenue" name="收入（亿）" fill="#1e3a5f" />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </CardContent>
+                </Card>
+
+                {/* TOP企业列表 */}
+                <Card className="border-slate-200">
+                  <CardHeader>
+                    <CardTitle className="text-base font-semibold text-slate-900">TOP 5 付费企业详情</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-3">
@@ -466,7 +533,7 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
                 <CardContent>
                   <div className="text-slate-200 text-sm leading-relaxed space-y-3">
                     <p>
-                      <strong className="text-white">市场集中度：</strong>TOP 20企业贡献85%收入，头部效应显著，市场向头部集中的趋势明显。
+                      <strong className="text-white">市场集中度：</strong>TOP 20企业贡献78%收入，头部效应显著，市场向头部集中的趋势明显。
                     </p>
                     <p>
                       <strong className="text-white">竞争格局：</strong>头部企业优势稳固，新进入者面临较大挑战，需差异化竞争。
