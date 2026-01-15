@@ -1,421 +1,350 @@
 'use client';
 
+import { useState } from 'react';
+import Link from 'next/link';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
-import { BarChart, Bar, LineChart, Line, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import { TrendingUp, DollarSign, Building2, Activity } from 'lucide-react';
+import { ScatterChart, Scatter, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine, Legend } from 'recharts';
+import { TrendingUp, TrendingDown, ArrowRight, Building2, Users, Briefcase, Sparkles } from 'lucide-react';
 
-// 主要行业收入数据
+// 行业数据（BCG矩阵数据）
 const industryData = [
-  { name: '互联网科技', revenue: 1250, growth: 18.5, marketShare: 32 },
-  { name: '金融服务', revenue: 980, growth: 12.3, marketShare: 25 },
-  { name: '医疗健康', revenue: 850, growth: 15.8, marketShare: 22 },
-  { name: '教育培训', revenue: 420, growth: 8.5, marketShare: 11 },
-  { name: '其他行业', revenue: 380, growth: 6.2, marketShare: 10 },
+  { id: 1, name: '互联网科技', yoy: 24.5, qoq: 8.2, revenue: 1250, category: 'star' },
+  { id: 2, name: '金融服务', yoy: 12.3, qoq: 5.1, revenue: 980, category: 'cashcow' },
+  { id: 3, name: '医疗健康', yoy: 18.7, qoq: 6.8, revenue: 850, category: 'star' },
+  { id: 4, name: '教育培训', yoy: 5.2, qoq: -2.3, revenue: 420, category: 'dog' },
+  { id: 5, name: '制造业', yoy: 8.5, qoq: 3.1, revenue: 680, category: 'cashcow' },
+  { id: 6, name: '新能源', yoy: 35.2, qoq: 12.5, revenue: 320, category: 'star' },
+  { id: 7, name: '零售消费', yoy: 3.8, qoq: 1.2, revenue: 550, category: 'dog' },
+  { id: 8, name: '房地产', yoy: -5.3, qoq: -8.7, revenue: 780, category: 'dog' },
+  { id: 9, name: '物流运输', yoy: 14.6, qoq: 4.5, revenue: 390, category: 'cashcow' },
+  { id: 10, name: '人工智能', yoy: 45.8, qoq: 18.3, revenue: 280, category: 'star' },
 ];
 
-// 维度拆分数据
-const dimensionData = [
-  { dimension: '一线城市', value: 45, color: '#3b82f6' },
-  { dimension: '二线城市', value: 30, color: '#10b981' },
-  { dimension: '三线城市', value: 15, color: '#f59e0b' },
-  { dimension: '其他地区', value: 10, color: '#6b7280' },
+// 头部公司数据
+const companyScaleData = [
+  { type: '大型企业', count: 45, revenue: 2850 },
+  { type: '中型企业', count: 320, revenue: 1850 },
+  { type: '小型企业', count: 1250, revenue: 980 },
+  { type: '个体户', count: 3890, revenue: 420 },
 ];
 
-const channelData = [
-  { name: '线上渠道', value: 65, color: '#8b5cf6' },
-  { name: '线下渠道', value: 35, color: '#06b6d4' },
-];
-
-const customerTypeData = [
-  { name: '企业客户', value: 55, color: '#ec4899' },
-  { name: '个人客户', value: 45, color: '#f97316' },
-];
-
-// 头部公司付费情况
 const topCompanies = [
-  { rank: 1, name: '字节跳动', payment: 328, growth: 24.5, logo: '🏢' },
-  { rank: 2, name: '阿里巴巴', payment: 295, growth: 18.2, logo: '🏛️' },
-  { rank: 3, name: '腾讯控股', payment: 267, growth: 15.8, logo: '🌐' },
-  { rank: 4, name: '京东集团', payment: 198, growth: 12.3, logo: '📦' },
-  { rank: 5, name: '美团点评', payment: 175, growth: 21.6, logo: '🛒' },
-  { rank: 6, name: '华为技术', payment: 162, growth: 19.8, logo: '📱' },
-  { rank: 7, name: '百度集团', payment: 145, growth: 10.5, logo: '🔍' },
-  { rank: 8, name: '拼多多', payment: 138, growth: 32.4, logo: '🛍️' },
+  { rank: 1, name: '字节跳动', revenue: 328, scale: '大型' },
+  { rank: 2, name: '阿里巴巴', revenue: 295, scale: '大型' },
+  { rank: 3, name: '腾讯控股', revenue: 267, scale: '大型' },
+  { rank: 4, name: '京东集团', revenue: 198, scale: '大型' },
+  { rank: 5, name: '美团点评', revenue: 175, scale: '大型' },
 ];
 
-// 市场供需趋势数据
-const supplyDemandData = [
-  { month: '1月', supply: 85, demand: 90 },
-  { month: '2月', supply: 88, demand: 92 },
-  { month: '3月', supply: 82, demand: 95 },
-  { month: '4月', supply: 90, demand: 88 },
-  { month: '5月', supply: 92, demand: 86 },
-  { month: '6月', supply: 95, demand: 85 },
-  { month: '7月', supply: 93, demand: 89 },
-  { month: '8月', supply: 96, demand: 91 },
-  { month: '9月', supply: 98, demand: 94 },
-  { month: '10月', supply: 102, demand: 98 },
-  { month: '11月', supply: 108, demand: 105 },
-  { month: '12月', supply: 115, demand: 112 },
+// 市场供需数据
+const marketSupplyDemandData = [
+  { month: '1月', jobPosts: 12500, bossViewRate: 4.2 },
+  { month: '2月', jobPosts: 13200, bossViewRate: 4.5 },
+  { month: '3月', jobPosts: 15800, bossViewRate: 5.1 },
+  { month: '4月', jobPosts: 14200, bossViewRate: 4.8 },
+  { month: '5月', jobPosts: 16800, bossViewRate: 5.3 },
+  { month: '6月', jobPosts: 18500, bossViewRate: 5.6 },
+  { month: '7月', jobPosts: 17200, bossViewRate: 5.2 },
+  { month: '8月', jobPosts: 19100, bossViewRate: 5.4 },
+  { month: '9月', jobPosts: 20300, bossViewRate: 5.8 },
+  { month: '10月', jobPosts: 22100, bossViewRate: 6.1 },
+  { month: '11月', jobPosts: 23500, bossViewRate: 6.3 },
+  { month: '12月', jobPosts: 24800, bossViewRate: 6.5 },
 ];
 
-const marketTrendData = [
-  { name: '市场规模', '2022': 3200, '2023': 3880, '2024': 4880 },
-];
+// 自定义颜色（麦肯锡风格）
+const colors = {
+  star: '#1e3a5f',      // 深蓝 - 明星
+  cashcow: '#2d5a27',   // 深绿 - 现金牛
+  problem: '#d97706',   // 橙色 - 问题
+  dog: '#6b7280',       // 灰色 - 瘦狗
+  bg: '#f8fafc',        // 浅灰背景
+  card: '#ffffff',      // 卡片白
+  text: '#1e293b',      // 深灰文本
+};
 
 export default function IndustryAnalysisPage() {
+  const [selectedIndustry, setSelectedIndustry] = useState<number | null>(null);
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 p-6">
-      {/* 头部 */}
-      <div className="max-w-7xl mx-auto mb-8">
+    <div className="min-h-screen bg-slate-50 p-6">
+      {/* 顶部导航 */}
+      <div className="max-w-7xl mx-auto mb-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-              行业收入分析平台
-            </h1>
-            <p className="text-gray-600 dark:text-gray-400">
-              全方位洞察行业动态，数据驱动决策
-            </p>
+            <h1 className="text-2xl font-bold text-slate-900 mb-1">行业收入分析</h1>
+            <p className="text-slate-600 text-sm">数据驱动 · 洞察先行</p>
           </div>
-          <Badge variant="outline" className="text-sm">
-            <Activity className="w-4 h-4 mr-1" />
-            实时数据
+          <Badge variant="outline" className="border-slate-300 text-slate-600">
+            2024年度报告
           </Badge>
         </div>
       </div>
 
-      <Tabs defaultValue="revenue" className="max-w-7xl mx-auto">
-        <TabsList className="grid w-full grid-cols-4 mb-6">
-          <TabsTrigger value="revenue">
-            <DollarSign className="w-4 h-4 mr-2" />
-            主要行业收入
-          </TabsTrigger>
-          <TabsTrigger value="dimension">
-            <Activity className="w-4 h-4 mr-2" />
-            维度拆分
-          </TabsTrigger>
-          <TabsTrigger value="companies">
-            <Building2 className="w-4 h-4 mr-2" />
-            头部公司
-          </TabsTrigger>
-          <TabsTrigger value="market">
-            <TrendingUp className="w-4 h-4 mr-2" />
-            市场供需
-          </TabsTrigger>
-        </TabsList>
-
-        {/* 主要行业收入 */}
-        <TabsContent value="revenue" className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            {industryData.slice(0, 4).map((item, index) => (
-              <Card key={index} className="hover:shadow-lg transition-shadow">
-                <CardHeader className="pb-3">
-                  <CardTitle className="text-lg">{item.name}</CardTitle>
-                  <CardDescription>市场份额: {item.marketShare}%</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-                    ¥{item.revenue}亿
+      <div className="max-w-7xl mx-auto grid grid-cols-12 gap-6">
+        {/* 左侧：BCG矩阵 + 行业列表 */}
+        <div className="col-span-12 lg:col-span-8 space-y-6">
+          {/* BCG矩阵 */}
+          <Card className="border-slate-200">
+            <CardHeader className="pb-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle className="text-lg font-semibold text-slate-900">行业增长矩阵</CardTitle>
+                  <CardDescription className="text-xs text-slate-500 mt-1">同比 vs 环比增长率分析</CardDescription>
+                </div>
+                <div className="flex gap-4 text-xs">
+                  <div className="flex items-center gap-1">
+                    <div className="w-3 h-3 rounded" style={{ backgroundColor: colors.star }}></div>
+                    <span className="text-slate-600">明星</span>
                   </div>
-                  <div className="flex items-center text-sm">
-                    <TrendingUp className="w-4 h-4 mr-1 text-green-500" />
-                    <span className="text-green-500">+{item.growth}%</span>
-                    <span className="text-gray-500 dark:text-gray-400 ml-2">同比增长</span>
+                  <div className="flex items-center gap-1">
+                    <div className="w-3 h-3 rounded" style={{ backgroundColor: colors.cashcow }}></div>
+                    <span className="text-slate-600">现金牛</span>
                   </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-
-          <Card>
-            <CardHeader>
-              <CardTitle>行业收入趋势对比</CardTitle>
-              <CardDescription>各行业收入规模及增长率对比</CardDescription>
+                  <div className="flex items-center gap-1">
+                    <div className="w-3 h-3 rounded" style={{ backgroundColor: colors.problem }}></div>
+                    <span className="text-slate-600">问题</span>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <div className="w-3 h-3 rounded" style={{ backgroundColor: colors.dog }}></div>
+                    <span className="text-slate-600">瘦狗</span>
+                  </div>
+                </div>
+              </div>
             </CardHeader>
             <CardContent>
               <ResponsiveContainer width="100%" height={400}>
-                <BarChart data={industryData}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="name" />
-                  <YAxis />
-                  <Tooltip />
-                  <Legend />
-                  <Bar dataKey="revenue" name="收入（亿）" fill="#3b82f6" />
-                  <Bar dataKey="growth" name="增长率（%）" fill="#10b981" />
-                </BarChart>
+                <ScatterChart margin={{ left: 60, right: 20, top: 20, bottom: 60 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <XAxis
+                    type="number"
+                    dataKey="yoy"
+                    name="同比"
+                    unit="%"
+                    domain={[-10, 50]}
+                    stroke="#64748b"
+                    fontSize={12}
+                  >
+                    <ReferenceLine x={15} stroke="#94a3b8" strokeDasharray="4 4" />
+                  </XAxis>
+                  <YAxis
+                    type="number"
+                    dataKey="qoq"
+                    name="环比"
+                    unit="%"
+                    domain={[-15, 25]}
+                    stroke="#64748b"
+                    fontSize={12}
+                  >
+                    <ReferenceLine y={5} stroke="#94a3b8" strokeDasharray="4 4" />
+                  </YAxis>
+                  <Tooltip
+                    cursor={{ strokeDasharray: '3 3' }}
+                    content={({ active, payload }) => {
+                      if (active && payload && payload.length) {
+                        const data = payload[0].payload;
+                        return (
+                          <div className="bg-white p-3 rounded-lg shadow-lg border border-slate-200">
+                            <p className="font-semibold text-slate-900 mb-2">{data.name}</p>
+                            <p className="text-sm text-slate-600">同比: {data.yoy}%</p>
+                            <p className="text-sm text-slate-600">环比: {data.qoq}%</p>
+                            <p className="text-sm text-slate-600">收入: ¥{data.revenue}亿</p>
+                          </div>
+                        );
+                      }
+                      return null;
+                    }}
+                  />
+                  <Scatter name="明星" data={industryData.filter(d => d.category === 'star')} fill={colors.star} shape="circle" />
+                  <Scatter name="现金牛" data={industryData.filter(d => d.category === 'cashcow')} fill={colors.cashcow} shape="circle" />
+                  <Scatter name="问题" data={industryData.filter(d => d.category === 'problem')} fill={colors.problem} shape="circle" />
+                  <Scatter name="瘦狗" data={industryData.filter(d => d.category === 'dog')} fill={colors.dog} shape="circle" />
+                </ScatterChart>
               </ResponsiveContainer>
             </CardContent>
           </Card>
-        </TabsContent>
 
-        {/* 维度拆分 */}
-        <TabsContent value="dimension" className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <Card>
-              <CardHeader>
-                <CardTitle>地域分布</CardTitle>
-                <CardDescription>不同城市级别收入占比</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ResponsiveContainer width="100%" height={300}>
-                  <PieChart>
-                    <Pie
-                      data={dimensionData}
-                      cx="50%"
-                      cy="50%"
-                      innerRadius={60}
-                      outerRadius={100}
-                      paddingAngle={5}
-                      dataKey="value"
-                    >
-                      {dimensionData.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={entry.color} />
-                      ))}
-                    </Pie>
-                    <Tooltip />
-                    <Legend />
-                  </PieChart>
-                </ResponsiveContainer>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle>渠道分布</CardTitle>
-                <CardDescription>线上线下收入占比</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ResponsiveContainer width="100%" height={300}>
-                  <PieChart>
-                    <Pie
-                      data={channelData}
-                      cx="50%"
-                      cy="50%"
-                      innerRadius={60}
-                      outerRadius={100}
-                      paddingAngle={5}
-                      dataKey="value"
-                    >
-                      {channelData.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={entry.color} />
-                      ))}
-                    </Pie>
-                    <Tooltip />
-                    <Legend />
-                  </PieChart>
-                </ResponsiveContainer>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle>客户类型</CardTitle>
-                <CardDescription>企业与个人客户占比</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ResponsiveContainer width="100%" height={300}>
-                  <PieChart>
-                    <Pie
-                      data={customerTypeData}
-                      cx="50%"
-                      cy="50%"
-                      innerRadius={60}
-                      outerRadius={100}
-                      paddingAngle={5}
-                      dataKey="value"
-                    >
-                      {customerTypeData.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={entry.color} />
-                      ))}
-                    </Pie>
-                    <Tooltip />
-                    <Legend />
-                  </PieChart>
-                </ResponsiveContainer>
-              </CardContent>
-            </Card>
-          </div>
-
-          <Card>
-            <CardHeader>
-              <CardTitle>维度对比分析</CardTitle>
-              <CardDescription>多维度数据横向对比</CardDescription>
+          {/* 行业列表 */}
+          <Card className="border-slate-200">
+            <CardHeader className="pb-4">
+              <CardTitle className="text-lg font-semibold text-slate-900">行业概览</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {dimensionData.map((item) => (
-                  <div key={item.dimension} className="space-y-2">
-                    <div className="flex justify-between text-sm">
-                      <span className="font-medium">{item.dimension}</span>
-                      <span className="text-gray-600 dark:text-gray-400">{item.value}%</span>
-                    </div>
-                    <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                      <div
-                        className="h-2 rounded-full transition-all duration-300"
-                        style={{
-                          width: `${item.value}%`,
-                          backgroundColor: item.color,
-                        }}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        {/* 头部公司 */}
-        <TabsContent value="companies" className="space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>头部公司付费排行榜</CardTitle>
-              <CardDescription>TOP 8 企业付费金额及增长率</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {topCompanies.map((company) => (
-                  <div
-                    key={company.rank}
-                    className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-750 transition-colors"
+              <div className="space-y-2">
+                {industryData.map((item) => (
+                  <Link
+                    key={item.id}
+                    href={`/industry/${item.id}`}
+                    className="flex items-center justify-between p-4 bg-white border border-slate-200 rounded-lg hover:border-blue-500 hover:shadow-md transition-all cursor-pointer"
                   >
                     <div className="flex items-center gap-4">
                       <div
-                        className={`w-8 h-8 rounded-full flex items-center justify-center text-white font-bold ${
-                          company.rank <= 3 ? 'bg-gradient-to-br from-yellow-400 to-orange-500' : 'bg-gray-500'
-                        }`}
-                      >
-                        {company.rank}
-                      </div>
-                      <div className="text-2xl">{company.logo}</div>
+                        className="w-2 h-10 rounded"
+                        style={{ backgroundColor: colors[item.category as keyof typeof colors] }}
+                      ></div>
                       <div>
-                        <div className="font-semibold text-gray-900 dark:text-white">
-                          {company.name}
-                        </div>
-                        <div className="text-sm text-gray-600 dark:text-gray-400">
-                          付费金额: ¥{company.payment}亿
-                        </div>
+                        <div className="font-semibold text-slate-900">{item.name}</div>
+                        <div className="text-xs text-slate-500 mt-1">¥{item.revenue}亿</div>
                       </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <TrendingUp className="w-4 h-4 text-green-500" />
-                      <Badge variant="outline" className="text-green-600 border-green-600">
-                        +{company.growth}%
-                      </Badge>
+                    <div className="flex items-center gap-6">
+                      <div className="text-right">
+                        <div className="text-sm font-medium text-slate-900">同比</div>
+                        <div className={`text-xs font-semibold ${item.yoy > 0 ? 'text-green-600' : 'text-red-600'}`}>
+                          {item.yoy > 0 ? '+' : ''}{item.yoy}%
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-sm font-medium text-slate-900">环比</div>
+                        <div className={`text-xs font-semibold ${item.qoq > 0 ? 'text-green-600' : 'text-red-600'}`}>
+                          {item.qoq > 0 ? '+' : ''}{item.qoq}%
+                        </div>
+                      </div>
+                      <ArrowRight className="w-5 h-5 text-slate-400" />
                     </div>
-                  </div>
+                  </Link>
                 ))}
               </div>
             </CardContent>
           </Card>
+        </div>
 
-          <Card>
-            <CardHeader>
-              <CardTitle>头部公司付费趋势</CardTitle>
-              <CardDescription>各公司付费金额对比</CardDescription>
+        {/* 右侧：头部公司 + 市场供需 */}
+        <div className="col-span-12 lg:col-span-4 space-y-6">
+          {/* 头部公司 */}
+          <Card className="border-slate-200">
+            <CardHeader className="pb-4">
+              <CardTitle className="text-lg font-semibold text-slate-900 flex items-center gap-2">
+                <Building2 className="w-5 h-5" />
+                头部企业
+              </CardTitle>
             </CardHeader>
-            <CardContent>
-              <ResponsiveContainer width="100%" height={400}>
-                <BarChart data={topCompanies} layout="vertical">
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis type="number" />
-                  <YAxis dataKey="name" type="category" width={100} />
-                  <Tooltip />
-                  <Legend />
-                  <Bar dataKey="payment" name="付费金额（亿）" fill="#8b5cf6" />
-                </BarChart>
-              </ResponsiveContainer>
+            <CardContent className="space-y-4">
+              <div className="p-4 bg-slate-50 rounded-lg">
+                <div className="text-xs text-slate-600 mb-2">企业规模占比</div>
+                <div className="space-y-3">
+                  {companyScaleData.map((item) => (
+                    <div key={item.type}>
+                      <div className="flex justify-between text-sm mb-1">
+                        <span className="text-slate-700">{item.type}</span>
+                        <span className="text-slate-900 font-medium">{item.count}家</span>
+                      </div>
+                      <div className="w-full bg-slate-200 rounded-full h-2">
+                        <div
+                          className="h-2 rounded-full bg-slate-700"
+                          style={{ width: `${(item.count / 3890) * 100}%` }}
+                        ></div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="p-4 bg-blue-50 rounded-lg border border-blue-100">
+                <div className="text-xs text-blue-800 mb-2 font-medium">付费集中度</div>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-3xl font-bold text-blue-900">85%</span>
+                  <span className="text-sm text-blue-700">TOP 20企业贡献</span>
+                </div>
+                <div className="text-xs text-blue-600 mt-2">存在显著长尾效应</div>
+              </div>
+
+              <div>
+                <div className="text-xs text-slate-600 mb-3">TOP 5 付费企业</div>
+                <div className="space-y-2">
+                  {topCompanies.map((item) => (
+                    <div key={item.rank} className="flex items-center justify-between p-3 bg-slate-50 rounded">
+                      <div className="flex items-center gap-3">
+                        <div
+                          className={`w-6 h-6 rounded flex items-center justify-center text-xs font-bold text-white ${
+                            item.rank <= 3 ? 'bg-slate-800' : 'bg-slate-500'
+                          }`}
+                        >
+                          {item.rank}
+                        </div>
+                        <div>
+                          <div className="text-sm font-medium text-slate-900">{item.name}</div>
+                          <div className="text-xs text-slate-500">{item.scale}</div>
+                        </div>
+                      </div>
+                      <div className="text-sm font-semibold text-slate-900">
+                        ¥{item.revenue}亿
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* AI总结 */}
+              <div className="p-4 bg-gradient-to-br from-slate-900 to-slate-800 rounded-lg text-white">
+                <div className="flex items-center gap-2 mb-3">
+                  <Sparkles className="w-4 h-4 text-blue-400" />
+                  <div className="text-xs font-medium text-slate-300">AI洞察</div>
+                </div>
+                <div className="text-xs text-slate-200 leading-relaxed space-y-2">
+                  <p><strong>趋势：</strong>头部企业集中度持续提升，大型企业贡献超70%收入。</p>
+                  <p><strong>新闻：</strong>字节、腾讯、阿里加大AI领域投入，预计带动行业增长15%。</p>
+                  <p><strong>渠道：</strong>线上付费占比达68%，中小企业更倾向于数字化采购。</p>
+                </div>
+              </div>
             </CardContent>
           </Card>
-        </TabsContent>
 
-        {/* 市场供需 */}
-        <TabsContent value="market" className="space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>供需趋势分析</CardTitle>
-              <CardDescription>月度市场供需对比（指数）</CardDescription>
+          {/* 市场供需 */}
+          <Card className="border-slate-200">
+            <CardHeader className="pb-4">
+              <CardTitle className="text-lg font-semibold text-slate-900 flex items-center gap-2">
+                <Briefcase className="w-5 h-5" />
+                市场供需
+              </CardTitle>
             </CardHeader>
-            <CardContent>
-              <ResponsiveContainer width="100%" height={400}>
-                <LineChart data={supplyDemandData}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="month" />
-                  <YAxis />
-                  <Tooltip />
-                  <Legend />
-                  <Line
-                    type="monotone"
-                    dataKey="supply"
-                    name="供给指数"
-                    stroke="#3b82f6"
-                    strokeWidth={2}
-                    dot={{ fill: '#3b82f6' }}
-                  />
-                  <Line
-                    type="monotone"
-                    dataKey="demand"
-                    name="需求指数"
-                    stroke="#10b981"
-                    strokeWidth={2}
-                    dot={{ fill: '#10b981' }}
-                  />
-                </LineChart>
-              </ResponsiveContainer>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-2 gap-3">
+                <div className="p-3 bg-slate-50 rounded-lg">
+                  <div className="text-xs text-slate-600 mb-1">岗位发布数</div>
+                  <div className="text-2xl font-bold text-slate-900">24.8K</div>
+                  <div className="text-xs text-green-600 mt-1">↑ 12.3% 环比</div>
+                </div>
+                <div className="p-3 bg-slate-50 rounded-lg">
+                  <div className="text-xs text-slate-600 mb-1">Boss查看率</div>
+                  <div className="text-2xl font-bold text-slate-900">6.5</div>
+                  <div className="text-xs text-slate-500 mt-1">人均查看数</div>
+                </div>
+              </div>
+
+              <div>
+                <div className="text-xs text-slate-600 mb-2">供需趋势（近12月）</div>
+                <div className="space-y-1">
+                  {marketSupplyDemandData.slice(-6).map((item) => (
+                    <div key={item.month} className="flex items-center gap-2 text-xs">
+                      <span className="w-8 text-slate-600">{item.month}</span>
+                      <div className="flex-1">
+                        <div className="flex justify-between mb-1">
+                          <span className="text-slate-600">岗位</span>
+                          <span className="text-slate-900 font-medium">{(item.jobPosts / 1000).toFixed(1)}K</span>
+                        </div>
+                        <div className="w-full bg-slate-200 rounded-full h-1.5">
+                          <div
+                            className="h-1.5 rounded-full bg-blue-600"
+                            style={{ width: `${(item.jobPosts / 25000) * 100}%` }}
+                          ></div>
+                        </div>
+                      </div>
+                      <span className="w-8 text-slate-600">{item.bossViewRate}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg">
+                <div className="text-xs text-amber-800 font-medium mb-1">供需平衡</div>
+                <div className="text-xs text-amber-700">供需指数比 1.02，市场处于紧平衡状态</div>
+              </div>
             </CardContent>
           </Card>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Card>
-              <CardHeader>
-                <CardTitle>市场规模增长</CardTitle>
-                <CardDescription>近三年市场规模变化趋势</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ResponsiveContainer width="100%" height={300}>
-                  <BarChart data={marketTrendData}>
-                    <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="name" />
-                    <YAxis />
-                    <Tooltip />
-                    <Legend />
-                    <Bar dataKey="2022" name="2022年" fill="#94a3b8" />
-                    <Bar dataKey="2023" name="2023年" fill="#64748b" />
-                    <Bar dataKey="2024" name="2024年" fill="#3b82f6" />
-                  </BarChart>
-                </ResponsiveContainer>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle>市场指标概览</CardTitle>
-                <CardDescription>关键市场数据指标</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex justify-between items-center p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-                  <span className="text-sm text-gray-600 dark:text-gray-400">市场规模</span>
-                  <span className="text-2xl font-bold text-blue-600">¥4880亿</span>
-                </div>
-                <div className="flex justify-between items-center p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
-                  <span className="text-sm text-gray-600 dark:text-gray-400">年增长率</span>
-                  <span className="text-2xl font-bold text-green-600">+25.8%</span>
-                </div>
-                <div className="flex justify-between items-center p-3 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
-                  <span className="text-sm text-gray-600 dark:text-gray-400">市场活跃度</span>
-                  <span className="text-2xl font-bold text-purple-600">92.5</span>
-                </div>
-                <div className="flex justify-between items-center p-3 bg-orange-50 dark:bg-orange-900/20 rounded-lg">
-                  <span className="text-sm text-gray-600 dark:text-gray-400">供需平衡度</span>
-                  <span className="text-2xl font-bold text-orange-600">98.3%</span>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </TabsContent>
-      </Tabs>
+        </div>
+      </div>
     </div>
   );
 }
