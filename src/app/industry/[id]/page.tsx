@@ -196,17 +196,17 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
   // 市场供需数据
   const marketData = [
     { month: '1月', demand: 12500, supply: 11800 },
-    { month: '2月', demand: 13200, supply: 12500 },
-    { month: '3月', demand: 15800, supply: 14200 },
-    { month: '4月', demand: 14200, supply: 13500 },
-    { month: '5月', demand: 16800, supply: 15800 },
-    { month: '6月', demand: 18500, supply: 17200 },
+    { month: '2月', demand: 13200, supply: 12800 },
+    { month: '3月', demand: 15800, supply: 15200 },
+    { month: '4月', demand: 14200, supply: 15800 },
+    { month: '5月', demand: 16800, supply: 17500 },
+    { month: '6月', demand: 18500, supply: 19200 },
     { month: '7月', demand: 17200, supply: 16500 },
-    { month: '8月', demand: 19100, supply: 17800 },
-    { month: '9月', demand: 20300, supply: 18900 },
-    { month: '10月', demand: 22100, supply: 20500 },
-    { month: '11月', demand: 23500, supply: 21800 },
-    { month: '12月', demand: 24800, supply: 22800 },
+    { month: '8月', demand: 19100, supply: 18200 },
+    { month: '9月', demand: 20300, supply: 19500 },
+    { month: '10月', demand: 22100, supply: 23500 },
+    { month: '11月', demand: 23500, supply: 24800 },
+    { month: '12月', demand: 24800, supply: 26200 },
   ];
 
   return (
@@ -550,14 +550,14 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
                     <CardContent className="p-6">
                       <div className="text-xs text-slate-600 mb-1">需求（岗位发布数）</div>
                       <div className="text-3xl font-bold text-slate-900 mb-2">24.8K</div>
-                      <div className="text-xs text-green-600">↑ 12.3% 环比</div>
+                      <div className="text-xs text-green-600">↑ 5.5% 环比</div>
                     </CardContent>
                   </Card>
                   <Card className="border-slate-200">
                     <CardContent className="p-6">
                       <div className="text-xs text-slate-600 mb-1">供给（活跃企业数）</div>
-                      <div className="text-3xl font-bold text-slate-900 mb-2">22.8K</div>
-                      <div className="text-xs text-green-600">↑ 8.7% 环比</div>
+                      <div className="text-3xl font-bold text-slate-900 mb-2">26.2K</div>
+                      <div className="text-xs text-green-600">↑ 5.7% 环比</div>
                     </CardContent>
                   </Card>
                 </div>
@@ -604,17 +604,17 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
                     <div className="grid grid-cols-3 gap-4">
                       <div className="p-4 bg-slate-50 rounded-lg">
                         <div className="text-xs text-slate-600 mb-1">供需指数比</div>
-                        <div className="text-2xl font-bold text-slate-900 mb-1">1.02</div>
-                        <div className="text-xs text-green-600">紧平衡</div>
+                        <div className="text-2xl font-bold text-slate-900 mb-1">0.95</div>
+                        <div className="text-xs text-orange-600">供过于求</div>
                       </div>
                       <div className="p-4 bg-slate-50 rounded-lg">
                         <div className="text-xs text-slate-600 mb-1">需求增长率</div>
-                        <div className="text-2xl font-bold text-slate-900 mb-1">12.3%</div>
+                        <div className="text-2xl font-bold text-slate-900 mb-1">5.5%</div>
                         <div className="text-xs text-slate-500">环比</div>
                       </div>
                       <div className="p-4 bg-slate-50 rounded-lg">
                         <div className="text-xs text-slate-600 mb-1">供给增长率</div>
-                        <div className="text-2xl font-bold text-slate-900 mb-1">8.7%</div>
+                        <div className="text-2xl font-bold text-slate-900 mb-1">5.7%</div>
                         <div className="text-xs text-slate-500">环比</div>
                       </div>
                     </div>
@@ -633,16 +633,16 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
                 <CardContent>
                   <div className="text-slate-200 text-sm leading-relaxed space-y-3">
                     <p>
-                      <strong className="text-white">供需关系：</strong>供需指数比1.02，市场处于紧平衡状态，需求略高于供给。
+                      <strong className="text-white">供需关系：</strong>供需指数比0.95，近期供过于求，市场存在供需不匹配现象。
                     </p>
                     <p>
-                      <strong className="text-white">需求趋势：</strong>岗位发布数环比增长12.3%，市场需求持续旺盛，行业景气度提升。
+                      <strong className="text-white">供需波动：</strong>全年供需关系呈现波动特征，经历3次转换，Q2和Q4供给超过需求，Q1和Q3需求领先。
                     </p>
                     <p>
-                      <strong className="text-white">供给情况：</strong>Boss查看率6.5，人均查看数较高，企业招聘活跃度良好。
+                      <strong className="text-white">供需缺口：</strong>当前供需缺口达1400，供给增速略高于需求，竞争加剧趋势明显。
                     </p>
                     <p>
-                      <strong className="text-white">预期：</strong>预计Q1供需差距可能扩大，建议提前布局人才储备。
+                      <strong className="text-white">预期：</strong>预计Q1可能重回需求主导，需密切关注供需平衡变化。
                     </p>
                   </div>
                 </CardContent>
