@@ -2,9 +2,10 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { ArrowLeft, TrendingUp, DollarSign, Shield, Target, Sparkles } from 'lucide-react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { ArrowLeft, DollarSign, Sparkles, Briefcase, Building2 } from 'lucide-react';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line } from 'recharts';
 
 // 行业基础数据
 const industries: Record<string, any> = {
@@ -90,14 +91,6 @@ const industries: Record<string, any> = {
   },
 };
 
-// 麦肯锡风格配色
-const colors = {
-  primary: '#1e3a5f',
-  secondary: '#2d5a27',
-  accent: '#d97706',
-  bg: '#f8fafc',
-};
-
 interface IndustryDetailPageProps {
   params: Promise<{
     id: string;
@@ -109,16 +102,15 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
   const industry = industries[id];
 
   if (!industry) {
-    notFound();
+    return <div>行业不存在</div>;
   }
 
-  // 用户新老数据
+  // 维度拆分数据
   const userNewOldData = [
     { type: '新用户', value: 35, contribution: 28, isMax: false },
     { type: '老用户', value: 65, contribution: 72, isMax: true },
   ];
 
-  // 城市线级数据
   const cityTierData = [
     { tier: '一线城市', value: 32, contribution: 45, isMax: true },
     { tier: '新一线城市', value: 28, contribution: 25, isMax: false },
@@ -126,7 +118,6 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
     { tier: '三四线城市', value: 18, contribution: 12, isMax: false },
   ];
 
-  // 子行业数据
   const subIndustryData = [
     { name: '核心业务', value: 48, contribution: 52, isMax: true },
     { name: '衍生服务', value: 25, contribution: 23, isMax: false },
@@ -134,7 +125,6 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
     { name: '其他', value: 12, contribution: 10, isMax: false },
   ];
 
-  // 达成成本数据
   const costData = [
     { item: '获客成本', value: 280, trend: -8.5, unit: '元/人' },
     { item: '转化成本', value: 420, trend: -12.3, unit: '元/单' },
@@ -142,32 +132,35 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
     { item: '渠道成本', value: 680, trend: -3.8, unit: '万元/月' },
   ];
 
-  // 阻断/道具分析
-  const barrierData = [
-    {
-      name: '技术门槛',
-      level: '高',
-      description: '行业核心技术壁垒显著，新进入者需要3-5年技术积累',
-      impact: '市场份额集中度提升至75%'
-    },
-    {
-      name: '资金门槛',
-      level: '中',
-      description: '初始投资需求较大，中小型企业面临资金压力',
-      impact: '行业淘汰率达23%'
-    },
-    {
-      name: '渠道门槛',
-      level: '低',
-      description: '线上渠道逐步普及，新兴渠道竞争激烈',
-      impact: '渠道成本下降8.5%'
-    },
-    {
-      name: '政策门槛',
-      level: '中',
-      description: '监管政策日趋严格，合规成本上升',
-      impact: '行业增速放缓至12%'
-    },
+  // 头部公司数据
+  const topCompanies = [
+    { rank: 1, name: '头部公司A', revenue: 328, scale: '大型', growth: 24.5 },
+    { rank: 2, name: '头部公司B', revenue: 295, scale: '大型', growth: 18.2 },
+    { rank: 3, name: '头部公司C', revenue: 267, scale: '大型', growth: 15.8 },
+    { rank: 4, name: '头部公司D', revenue: 198, scale: '大型', growth: 12.3 },
+    { rank: 5, name: '头部公司E', revenue: 175, scale: '大型', growth: 21.6 },
+  ];
+
+  const companyConcentration = {
+    top10: 78,
+    top20: 85,
+    top50: 92,
+  };
+
+  // 市场供需数据
+  const marketData = [
+    { month: '1月', jobPosts: 12500, bossViewRate: 4.2 },
+    { month: '2月', jobPosts: 13200, bossViewRate: 4.5 },
+    { month: '3月', jobPosts: 15800, bossViewRate: 5.1 },
+    { month: '4月', jobPosts: 14200, bossViewRate: 4.8 },
+    { month: '5月', jobPosts: 16800, bossViewRate: 5.3 },
+    { month: '6月', jobPosts: 18500, bossViewRate: 5.6 },
+    { month: '7月', jobPosts: 17200, bossViewRate: 5.2 },
+    { month: '8月', jobPosts: 19100, bossViewRate: 5.4 },
+    { month: '9月', jobPosts: 20300, bossViewRate: 5.8 },
+    { month: '10月', jobPosts: 22100, bossViewRate: 6.1 },
+    { month: '11月', jobPosts: 23500, bossViewRate: 6.3 },
+    { month: '12月', jobPosts: 24800, bossViewRate: 6.5 },
   ];
 
   return (
@@ -179,7 +172,7 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
           className="inline-flex items-center gap-2 text-sm text-slate-600 hover:text-slate-900 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          返回行业概览
+          返回行业列表
         </Link>
 
         {/* 行业头部信息 */}
@@ -212,206 +205,390 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
           </CardHeader>
         </Card>
 
-        {/* 维度拆分分析 */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* 用户新老 */}
-          <Card className="border-slate-200">
-            <CardHeader className="pb-3">
-              <CardTitle className="text-base font-semibold text-slate-900">用户构成</CardTitle>
-              <CardDescription className="text-xs">新老用户分布</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              {userNewOldData.map((item) => (
-                <div key={item.type} className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-slate-700">{item.type}</span>
-                    <div className="flex items-center gap-2">
-                      {item.isMax && (
-                        <Badge className="bg-amber-100 text-amber-800 border-amber-300 text-xs">
-                          贡献最大
-                        </Badge>
-                      )}
-                      <span className="text-sm font-semibold text-slate-900">{item.value}%</span>
+        {/* 三个Tab切换 */}
+        <Tabs defaultValue="dimension" className="space-y-6">
+          <TabsList className="grid w-full grid-cols-3">
+            <TabsTrigger value="dimension">
+              <Building2 className="w-4 h-4 mr-2" />
+              维度拆分
+            </TabsTrigger>
+            <TabsTrigger value="companies">
+              <Briefcase className="w-4 h-4 mr-2" />
+              头部公司
+            </TabsTrigger>
+            <TabsTrigger value="market">
+              <DollarSign className="w-4 h-4 mr-2" />
+              市场供需
+            </TabsTrigger>
+          </TabsList>
+
+          {/* 维度拆分 */}
+          <TabsContent value="dimension" className="space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* 左侧：维度分析 */}
+              <div className="lg:col-span-2 space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {/* 用户新老 */}
+                  <Card className="border-slate-200">
+                    <CardHeader className="pb-3">
+                      <CardTitle className="text-sm font-semibold text-slate-900">用户构成</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      {userNewOldData.map((item) => (
+                        <div key={item.type} className="space-y-2">
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs text-slate-700">{item.type}</span>
+                            {item.isMax && (
+                              <Badge className="bg-amber-100 text-amber-800 border-amber-300 text-xs">
+                                贡献最大
+                              </Badge>
+                            )}
+                          </div>
+                          <div className="w-full bg-slate-200 rounded-full h-2">
+                            <div
+                              className={`h-2 rounded-full ${item.isMax ? 'bg-slate-800' : 'bg-slate-500'}`}
+                              style={{ width: `${item.value}%` }}
+                            ></div>
+                          </div>
+                          <div className="flex justify-between text-xs text-slate-500">
+                            <span>占比</span>
+                            <span className="font-medium text-slate-700">{item.value}%</span>
+                          </div>
+                          <div className="flex justify-between text-xs text-slate-500">
+                            <span>收入贡献</span>
+                            <span className="font-medium text-slate-700">{item.contribution}%</span>
+                          </div>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+
+                  {/* 城市线级 */}
+                  <Card className="border-slate-200">
+                    <CardHeader className="pb-3">
+                      <CardTitle className="text-sm font-semibold text-slate-900">城市分布</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-2">
+                      {cityTierData.map((item) => (
+                        <div key={item.tier} className="space-y-1">
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs text-slate-700">{item.tier}</span>
+                            {item.isMax && (
+                              <Badge className="bg-amber-100 text-amber-800 border-amber-300 text-xs">
+                                贡献最大
+                              </Badge>
+                            )}
+                          </div>
+                          <div className="w-full bg-slate-200 rounded-full h-1.5">
+                            <div
+                              className={`h-1.5 rounded-full ${item.isMax ? 'bg-slate-800' : 'bg-slate-500'}`}
+                              style={{ width: `${item.value}%` }}
+                            ></div>
+                          </div>
+                          <div className="flex justify-between text-xs text-slate-500">
+                            <span>贡献</span>
+                            <span className="font-medium text-slate-700">{item.contribution}%</span>
+                          </div>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+
+                  {/* 子行业 */}
+                  <Card className="border-slate-200">
+                    <CardHeader className="pb-3">
+                      <CardTitle className="text-sm font-semibold text-slate-900">业务构成</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-2">
+                      {subIndustryData.map((item) => (
+                        <div key={item.name} className="space-y-1">
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs text-slate-700">{item.name}</span>
+                            {item.isMax && (
+                              <Badge className="bg-amber-100 text-amber-800 border-amber-300 text-xs">
+                                贡献最大
+                              </Badge>
+                            )}
+                          </div>
+                          <div className="w-full bg-slate-200 rounded-full h-1.5">
+                            <div
+                              className={`h-1.5 rounded-full ${item.isMax ? 'bg-slate-800' : 'bg-slate-500'}`}
+                              style={{ width: `${item.value}%` }}
+                            ></div>
+                          </div>
+                          <div className="flex justify-between text-xs text-slate-500">
+                            <span>贡献</span>
+                            <span className="font-medium text-slate-700">{item.contribution}%</span>
+                          </div>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* 达成成本 */}
+                <Card className="border-slate-200">
+                  <CardHeader>
+                    <CardTitle className="text-base font-semibold text-slate-900 flex items-center gap-2">
+                      <DollarSign className="w-5 h-5" />
+                      达成成本分析
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                      {costData.map((item) => (
+                        <div key={item.item} className="p-4 bg-slate-50 rounded-lg">
+                          <div className="text-xs text-slate-600 mb-1">{item.item}</div>
+                          <div className="flex items-baseline gap-2 mb-2">
+                            <span className="text-2xl font-bold text-slate-900">{item.value}</span>
+                            <span className="text-xs text-slate-500">{item.unit}</span>
+                          </div>
+                          <div className={`text-xs font-semibold ${item.trend < 0 ? 'text-green-600' : 'text-red-600'}`}>
+                            {item.trend > 0 ? '+' : ''}{item.trend}% 同比
+                          </div>
+                        </div>
+                      ))}
                     </div>
-                  </div>
-                  <div className="w-full bg-slate-200 rounded-full h-2">
-                    <div
-                      className={`h-2 rounded-full ${item.isMax ? 'bg-slate-800' : 'bg-slate-500'}`}
-                      style={{ width: `${item.value}%` }}
-                    ></div>
-                  </div>
-                  <div className="flex justify-between text-xs text-slate-500">
-                    <span>收入贡献</span>
-                    <span className="font-medium text-slate-700">{item.contribution}%</span>
-                  </div>
-                </div>
-              ))}
-            </CardContent>
-          </Card>
+                  </CardContent>
+                </Card>
+              </div>
 
-          {/* 城市线级 */}
-          <Card className="border-slate-200">
-            <CardHeader className="pb-3">
-              <CardTitle className="text-base font-semibold text-slate-900">地域分布</CardTitle>
-              <CardDescription className="text-xs">城市级别分布</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              {cityTierData.map((item) => (
-                <div key={item.tier} className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-slate-700">{item.tier}</span>
-                    <div className="flex items-center gap-2">
-                      {item.isMax && (
-                        <Badge className="bg-amber-100 text-amber-800 border-amber-300 text-xs">
-                          贡献最大
-                        </Badge>
-                      )}
-                      <span className="text-sm font-semibold text-slate-900">{item.value}%</span>
+              {/* 右侧：AI解读 */}
+              <Card className="border-slate-200 bg-gradient-to-br from-slate-900 to-slate-800">
+                <CardHeader>
+                  <CardTitle className="text-base font-semibold text-white flex items-center gap-2">
+                    <Sparkles className="w-5 h-5 text-blue-400" />
+                    AI 解读
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-slate-200 text-sm leading-relaxed space-y-3">
+                    <p>
+                      <strong className="text-white">用户结构：</strong>老用户贡献72%收入，客户粘性较强，建议加大新用户获取力度。
+                    </p>
+                    <p>
+                      <strong className="text-white">地域分布：</strong>一线城市贡献45%收入，新一线城市增速达28%，可重点拓展。
+                    </p>
+                    <p>
+                      <strong className="text-white">业务构成：</strong>核心业务贡献52%，应保持核心优势，同时发展衍生服务。
+                    </p>
+                    <p>
+                      <strong className="text-white">成本优化：</strong>获客成本同比下降8.5%，建议持续优化渠道投放策略。
+                    </p>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </TabsContent>
+
+          {/* 头部公司 */}
+          <TabsContent value="companies" className="space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* 左侧：头部公司数据 */}
+              <div className="lg:col-span-2 space-y-6">
+                {/* 付费集中度 */}
+                <Card className="border-slate-200">
+                  <CardHeader>
+                    <CardTitle className="text-base font-semibold text-slate-900">付费集中度</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-3 gap-4">
+                      <div className="p-4 bg-blue-50 rounded-lg border border-blue-100">
+                        <div className="text-xs text-blue-800 mb-2 font-medium">TOP 10</div>
+                        <div className="text-2xl font-bold text-blue-900 mb-1">{companyConcentration.top10}%</div>
+                        <div className="text-xs text-blue-700">收入占比</div>
+                      </div>
+                      <div className="p-4 bg-blue-50 rounded-lg border border-blue-100">
+                        <div className="text-xs text-blue-800 mb-2 font-medium">TOP 20</div>
+                        <div className="text-2xl font-bold text-blue-900 mb-1">{companyConcentration.top20}%</div>
+                        <div className="text-xs text-blue-700">收入占比</div>
+                      </div>
+                      <div className="p-4 bg-blue-50 rounded-lg border border-blue-100">
+                        <div className="text-xs text-blue-800 mb-2 font-medium">TOP 50</div>
+                        <div className="text-2xl font-bold text-blue-900 mb-1">{companyConcentration.top50}%</div>
+                        <div className="text-xs text-blue-700">收入占比</div>
+                      </div>
                     </div>
-                  </div>
-                  <div className="w-full bg-slate-200 rounded-full h-2">
-                    <div
-                      className={`h-2 rounded-full ${item.isMax ? 'bg-slate-800' : 'bg-slate-500'}`}
-                      style={{ width: `${item.value}%` }}
-                    ></div>
-                  </div>
-                  <div className="flex justify-between text-xs text-slate-500">
-                    <span>收入贡献</span>
-                    <span className="font-medium text-slate-700">{item.contribution}%</span>
-                  </div>
-                </div>
-              ))}
-            </CardContent>
-          </Card>
-
-          {/* 子行业 */}
-          <Card className="border-slate-200">
-            <CardHeader className="pb-3">
-              <CardTitle className="text-base font-semibold text-slate-900">业务构成</CardTitle>
-              <CardDescription className="text-xs">子行业分布</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              {subIndustryData.map((item) => (
-                <div key={item.name} className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-slate-700">{item.name}</span>
-                    <div className="flex items-center gap-2">
-                      {item.isMax && (
-                        <Badge className="bg-amber-100 text-amber-800 border-amber-300 text-xs">
-                          贡献最大
-                        </Badge>
-                      )}
-                      <span className="text-sm font-semibold text-slate-900">{item.value}%</span>
+                    <div className="mt-4 p-3 bg-amber-50 border border-amber-200 rounded-lg">
+                      <div className="text-xs text-amber-800 font-medium">长尾效应显著</div>
+                      <div className="text-xs text-amber-700 mt-1">头部企业集中度持续提升</div>
                     </div>
-                  </div>
-                  <div className="w-full bg-slate-200 rounded-full h-2">
-                    <div
-                      className={`h-2 rounded-full ${item.isMax ? 'bg-slate-800' : 'bg-slate-500'}`}
-                      style={{ width: `${item.value}%` }}
-                    ></div>
-                  </div>
-                  <div className="flex justify-between text-xs text-slate-500">
-                    <span>收入贡献</span>
-                    <span className="font-medium text-slate-700">{item.contribution}%</span>
-                  </div>
-                </div>
-              ))}
-            </CardContent>
-          </Card>
-        </div>
+                  </CardContent>
+                </Card>
 
-        {/* 达成成本分析 */}
-        <Card className="border-slate-200">
-          <CardHeader>
-            <CardTitle className="text-base font-semibold text-slate-900 flex items-center gap-2">
-              <DollarSign className="w-5 h-5" />
-              达成成本分析
-            </CardTitle>
-            <CardDescription className="text-xs">关键成本指标及趋势</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              {costData.map((item) => (
-                <div key={item.item} className="p-4 bg-slate-50 rounded-lg">
-                  <div className="text-xs text-slate-600 mb-1">{item.item}</div>
-                  <div className="flex items-baseline gap-2 mb-2">
-                    <span className="text-2xl font-bold text-slate-900">{item.value}</span>
-                    <span className="text-xs text-slate-500">{item.unit}</span>
-                  </div>
-                  <div className={`text-xs font-semibold ${item.trend < 0 ? 'text-green-600' : 'text-red-600'}`}>
-                    {item.trend > 0 ? '+' : ''}{item.trend}% 同比
-                  </div>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
+                {/* TOP企业排序 */}
+                <Card className="border-slate-200">
+                  <CardHeader>
+                    <CardTitle className="text-base font-semibold text-slate-900">TOP 5 付费企业</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      {topCompanies.map((item) => (
+                        <div key={item.rank} className="flex items-center justify-between p-4 bg-slate-50 rounded-lg">
+                          <div className="flex items-center gap-4">
+                            <div
+                              className={`w-8 h-8 rounded flex items-center justify-center text-sm font-bold text-white ${
+                                item.rank <= 3 ? 'bg-slate-800' : 'bg-slate-500'
+                              }`}
+                            >
+                              {item.rank}
+                            </div>
+                            <div>
+                              <div className="text-sm font-semibold text-slate-900">{item.name}</div>
+                              <div className="text-xs text-slate-500">{item.scale}</div>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-6">
+                            <div className="text-right">
+                              <div className="text-xs text-slate-600">收入</div>
+                              <div className="text-sm font-semibold text-slate-900">¥{item.revenue}亿</div>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-xs text-slate-600">增长</div>
+                              <div className="text-xs font-semibold text-green-600">+{item.growth}%</div>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
 
-        {/* 阻断/道具分析 */}
-        <Card className="border-slate-200">
-          <CardHeader>
-            <CardTitle className="text-base font-semibold text-slate-900 flex items-center gap-2">
-              <Shield className="w-5 h-5" />
-              行业壁垒分析
-            </CardTitle>
-            <CardDescription className="text-xs">行业进入门槛及影响评估</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              {barrierData.map((item) => (
-                <div key={item.name} className="p-4 bg-slate-50 rounded-lg border border-slate-200">
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="font-semibold text-slate-900">{item.name}</div>
-                    <Badge
-                      variant="outline"
-                      className={
-                        item.level === '高'
-                          ? 'bg-red-50 text-red-800 border-red-300'
-                          : item.level === '中'
-                          ? 'bg-amber-50 text-amber-800 border-amber-300'
-                          : 'bg-green-50 text-green-800 border-green-300'
-                      }
-                    >
-                      {item.level}门槛
-                    </Badge>
+              {/* 右侧：AI解读 */}
+              <Card className="border-slate-200 bg-gradient-to-br from-slate-900 to-slate-800">
+                <CardHeader>
+                  <CardTitle className="text-base font-semibold text-white flex items-center gap-2">
+                    <Sparkles className="w-5 h-5 text-blue-400" />
+                    AI 解读
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-slate-200 text-sm leading-relaxed space-y-3">
+                    <p>
+                      <strong className="text-white">市场集中度：</strong>TOP 20企业贡献85%收入，头部效应显著，市场向头部集中的趋势明显。
+                    </p>
+                    <p>
+                      <strong className="text-white">竞争格局：</strong>头部企业优势稳固，新进入者面临较大挑战，需差异化竞争。
+                    </p>
+                    <p>
+                      <strong className="text-white">增长动力：</strong>头部企业增速保持在15%以上，是行业增长的主要驱动力。
+                    </p>
+                    <p>
+                      <strong className="text-white">机会点：</strong>中型企业仍有发展空间，可关注垂直细分领域机会。
+                    </p>
                   </div>
-                  <p className="text-sm text-slate-600 mb-2">{item.description}</p>
-                  <div className="flex items-center gap-2">
-                    <Target className="w-4 h-4 text-slate-500" />
-                    <span className="text-xs text-slate-500">影响: </span>
-                    <span className="text-xs font-medium text-slate-700">{item.impact}</span>
-                  </div>
-                </div>
-              ))}
+                </CardContent>
+              </Card>
             </div>
-          </CardContent>
-        </Card>
+          </TabsContent>
 
-        {/* AI洞察 */}
-        <Card className="border-slate-200 bg-gradient-to-br from-slate-900 to-slate-800">
-          <CardHeader>
-            <CardTitle className="text-base font-semibold text-white flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-blue-400" />
-              AI 洞察总结
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-slate-200 text-sm leading-relaxed space-y-3">
-              <p>
-                <strong className="text-white">用户结构：</strong>老用户贡献72%收入，客户粘性较强，建议加大新用户获取力度以降低获客成本。
-              </p>
-              <p>
-                <strong className="text-white">地域分布：</strong>一线城市贡献45%收入，但新一线城市增速达28%，可作为重点拓展区域。
-              </p>
-              <p>
-                <strong className="text-white">成本优化：</strong>获客成本同比下降8.5%，建议持续优化渠道投放策略，关注转化成本控制。
-              </p>
-              <p>
-                <strong className="text-white">行业壁垒：</strong>技术门槛较高，建议加大研发投入，保持技术领先优势。
-              </p>
+          {/* 市场供需 */}
+          <TabsContent value="market" className="space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* 左侧：市场供需数据 */}
+              <div className="lg:col-span-2 space-y-6">
+                {/* 关键指标 */}
+                <div className="grid grid-cols-2 gap-4">
+                  <Card className="border-slate-200">
+                    <CardContent className="p-6">
+                      <div className="text-xs text-slate-600 mb-1">岗位发布数（需求）</div>
+                      <div className="text-3xl font-bold text-slate-900 mb-2">24.8K</div>
+                      <div className="text-xs text-green-600">↑ 12.3% 环比</div>
+                    </CardContent>
+                  </Card>
+                  <Card className="border-slate-200">
+                    <CardContent className="p-6">
+                      <div className="text-xs text-slate-600 mb-1">Boss查看率（供给）</div>
+                      <div className="text-3xl font-bold text-slate-900 mb-2">6.5</div>
+                      <div className="text-xs text-slate-500">人均查看数</div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* 供需趋势 */}
+                <Card className="border-slate-200">
+                  <CardHeader>
+                    <CardTitle className="text-base font-semibold text-slate-900">供需趋势（近12月）</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <ResponsiveContainer width="100%" height={300}>
+                      <LineChart data={marketData}>
+                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                        <XAxis dataKey="month" stroke="#64748b" fontSize={12} />
+                        <YAxis stroke="#64748b" fontSize={12} yAxisId="left" />
+                        <YAxis stroke="#64748b" fontSize={12} yAxisId="right" orientation="right" />
+                        <Tooltip />
+                        <Bar dataKey="jobPosts" name="岗位发布数" fill="#3b82f6" yAxisId="left" />
+                        <Line
+                          type="monotone"
+                          dataKey="bossViewRate"
+                          name="Boss查看率"
+                          stroke="#10b981"
+                          strokeWidth={2}
+                          yAxisId="right"
+                          dot={{ fill: '#10b981' }}
+                        />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  </CardContent>
+                </Card>
+
+                {/* 供需平衡 */}
+                <Card className="border-slate-200">
+                  <CardHeader>
+                    <CardTitle className="text-base font-semibold text-slate-900">供需平衡分析</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-3 gap-4">
+                      <div className="p-4 bg-slate-50 rounded-lg">
+                        <div className="text-xs text-slate-600 mb-1">供需指数比</div>
+                        <div className="text-2xl font-bold text-slate-900 mb-1">1.02</div>
+                        <div className="text-xs text-green-600">紧平衡</div>
+                      </div>
+                      <div className="p-4 bg-slate-50 rounded-lg">
+                        <div className="text-xs text-slate-600 mb-1">需求增长率</div>
+                        <div className="text-2xl font-bold text-slate-900 mb-1">12.3%</div>
+                        <div className="text-xs text-slate-500">环比</div>
+                      </div>
+                      <div className="p-4 bg-slate-50 rounded-lg">
+                        <div className="text-xs text-slate-600 mb-1">供给增长率</div>
+                        <div className="text-2xl font-bold text-slate-900 mb-1">8.7%</div>
+                        <div className="text-xs text-slate-500">环比</div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* 右侧：AI解读 */}
+              <Card className="border-slate-200 bg-gradient-to-br from-slate-900 to-slate-800">
+                <CardHeader>
+                  <CardTitle className="text-base font-semibold text-white flex items-center gap-2">
+                    <Sparkles className="w-5 h-5 text-blue-400" />
+                    AI 解读
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-slate-200 text-sm leading-relaxed space-y-3">
+                    <p>
+                      <strong className="text-white">供需关系：</strong>供需指数比1.02，市场处于紧平衡状态，需求略高于供给。
+                    </p>
+                    <p>
+                      <strong className="text-white">需求趋势：</strong>岗位发布数环比增长12.3%，市场需求持续旺盛，行业景气度提升。
+                    </p>
+                    <p>
+                      <strong className="text-white">供给情况：</strong>Boss查看率6.5，人均查看数较高，企业招聘活跃度良好。
+                    </p>
+                    <p>
+                      <strong className="text-white">预期：</strong>预计Q1供需差距可能扩大，建议提前布局人才储备。
+                    </p>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
-          </CardContent>
-        </Card>
+          </TabsContent>
+        </Tabs>
       </div>
     </div>
   );
