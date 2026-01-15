@@ -38,7 +38,7 @@ const industries: Record<string, any> = {
     yoy: 18.7,
     qoq: 6.8,
     category: 'star',
-    maxDimension: '业务构成',
+    maxDimension: '子行业',
     maxDimensionValue: '核心业务',
     costExplanation: '核心业务贡献52%收入，由于医疗业务专业性强，获客成本较高但转化率高。运营成本因合规要求上升，渠道成本因口碑传播下降。整体成本结构优化。'
   },
@@ -71,7 +71,7 @@ const industries: Record<string, any> = {
     yoy: 35.2,
     qoq: 12.5,
     category: 'star',
-    maxDimension: '业务构成',
+    maxDimension: '子行业',
     maxDimensionValue: '核心业务',
     costExplanation: '核心业务贡献52%，由于新能源行业处于高速发展期，获客成本下降。运营成本因规模效应下降，渠道成本因政策支持下降。整体成本结构优化。'
   },
@@ -93,7 +93,7 @@ const industries: Record<string, any> = {
     yoy: -5.3,
     qoq: -8.7,
     category: 'dog',
-    maxDimension: '业务构成',
+    maxDimension: '子行业',
     maxDimensionValue: '核心业务',
     costExplanation: '核心业务贡献52%，但由于行业下行，获客成本大幅上升。运营成本因项目减少下降，渠道成本因需求萎缩下降。'
   },
@@ -137,8 +137,8 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
 
   // 维度拆分数据
   const userNewOldData = [
-    { type: '新用户', value: 35, contribution: 28, isMax: industry.maxDimension === '用户构成' && industry.maxDimensionValue === '新用户' },
-    { type: '老用户', value: 65, contribution: 72, isMax: industry.maxDimension === '用户构成' && industry.maxDimensionValue === '老用户' },
+    { type: '新用户', growth: 32.5, revenue: 350, isMax: industry.maxDimension === '用户构成' && industry.maxDimensionValue === '新用户' },
+    { type: '老用户', growth: 18.7, revenue: 900, isMax: industry.maxDimension === '用户构成' && industry.maxDimensionValue === '老用户' },
   ];
 
   const cityTierData = [
@@ -149,10 +149,10 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
   ];
 
   const subIndustryData = [
-    { name: '核心业务', value: 48, contribution: 52, isMax: industry.maxDimension === '业务构成' && industry.maxDimensionValue === '核心业务' },
-    { name: '衍生服务', value: 25, contribution: 23, isMax: industry.maxDimension === '业务构成' && industry.maxDimensionValue === '衍生服务' },
-    { name: '技术支持', value: 15, contribution: 15, isMax: industry.maxDimension === '业务构成' && industry.maxDimensionValue === '技术支持' },
-    { name: '其他', value: 12, contribution: 10, isMax: industry.maxDimension === '业务构成' && industry.maxDimensionValue === '其他' },
+    { name: '核心业务', value: 48, contribution: 52, isMax: industry.maxDimension === '子行业' && industry.maxDimensionValue === '核心业务' },
+    { name: '衍生服务', value: 25, contribution: 23, isMax: industry.maxDimension === '子行业' && industry.maxDimensionValue === '衍生服务' },
+    { name: '技术支持', value: 15, contribution: 15, isMax: industry.maxDimension === '子行业' && industry.maxDimensionValue === '技术支持' },
+    { name: '其他', value: 12, contribution: 10, isMax: industry.maxDimension === '子行业' && industry.maxDimensionValue === '其他' },
   ];
 
   const costData = [
@@ -169,37 +169,44 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
     { rank: 3, name: '头部公司C', revenue: 267, scale: '大型', growth: 15.8 },
     { rank: 4, name: '头部公司D', revenue: 198, scale: '大型', growth: 12.3 },
     { rank: 5, name: '头部公司E', revenue: 175, scale: '大型', growth: 21.6 },
+    { rank: 6, name: '头部公司F', revenue: 162, scale: '大型', growth: 19.8 },
+    { rank: 7, name: '头部公司G', revenue: 145, scale: '大型', growth: 14.5 },
+    { rank: 8, name: '头部公司H', revenue: 138, scale: '中型', growth: 13.2 },
+    { rank: 9, name: '头部公司I', revenue: 125, scale: '中型', growth: 16.8 },
+    { rank: 10, name: '头部公司J', revenue: 118, scale: '中型', growth: 11.5 },
+    { rank: 11, name: '头部公司K', revenue: 112, scale: '中型', growth: 18.9 },
+    { rank: 12, name: '头部公司L', revenue: 105, scale: '中型', growth: 15.2 },
+    { rank: 13, name: '头部公司M', revenue: 98, scale: '中型', growth: 12.7 },
+    { rank: 14, name: '头部公司N', revenue: 92, scale: '中型', growth: 14.1 },
+    { rank: 15, name: '头部公司O', revenue: 85, scale: '中型', growth: 17.6 },
+    { rank: 16, name: '头部公司P', revenue: 78, scale: '中型', growth: 13.4 },
+    { rank: 17, name: '头部公司Q', revenue: 72, scale: '中型', growth: 16.2 },
+    { rank: 18, name: '头部公司R', revenue: 65, scale: '中型', growth: 15.8 },
+    { rank: 19, name: '头部公司S', revenue: 58, scale: '小型', growth: 19.3 },
+    { rank: 20, name: '头部公司T', revenue: 52, scale: '小型', growth: 14.9 },
   ];
 
   const companyPieData = [
     { name: 'TOP 5', value: 35, color: '#0f172a' },
-    { name: 'TOP 6-20', value: 43, color: '#1e40af' },
-    { name: 'TOP 21-50', value: 15, color: '#3b82f6' },
-    { name: '其他', value: 7, color: '#94a3b8' },
-  ];
-
-  const companyBarData = [
-    { name: '公司A', revenue: 328 },
-    { name: '公司B', revenue: 295 },
-    { name: '公司C', revenue: 267 },
-    { name: '公司D', revenue: 198 },
-    { name: '公司E', revenue: 175 },
+    { name: 'TOP 6-10', value: 20, color: '#1e40af' },
+    { name: 'TOP 11-20', value: 25, color: '#3b82f6' },
+    { name: '其他', value: 20, color: '#94a3b8' },
   ];
 
   // 市场供需数据
   const marketData = [
-    { month: '1月', jobPosts: 12500, bossViewRate: 4.2 },
-    { month: '2月', jobPosts: 13200, bossViewRate: 4.5 },
-    { month: '3月', jobPosts: 15800, bossViewRate: 5.1 },
-    { month: '4月', jobPosts: 14200, bossViewRate: 4.8 },
-    { month: '5月', jobPosts: 16800, bossViewRate: 5.3 },
-    { month: '6月', jobPosts: 18500, bossViewRate: 5.6 },
-    { month: '7月', jobPosts: 17200, bossViewRate: 5.2 },
-    { month: '8月', jobPosts: 19100, bossViewRate: 5.4 },
-    { month: '9月', jobPosts: 20300, bossViewRate: 5.8 },
-    { month: '10月', jobPosts: 22100, bossViewRate: 6.1 },
-    { month: '11月', jobPosts: 23500, bossViewRate: 6.3 },
-    { month: '12月', jobPosts: 24800, bossViewRate: 6.5 },
+    { month: '1月', demand: 12500, supply: 11800 },
+    { month: '2月', demand: 13200, supply: 12500 },
+    { month: '3月', demand: 15800, supply: 14200 },
+    { month: '4月', demand: 14200, supply: 13500 },
+    { month: '5月', demand: 16800, supply: 15800 },
+    { month: '6月', demand: 18500, supply: 17200 },
+    { month: '7月', demand: 17200, supply: 16500 },
+    { month: '8月', demand: 19100, supply: 17800 },
+    { month: '9月', demand: 20300, supply: 18900 },
+    { month: '10月', demand: 22100, supply: 20500 },
+    { month: '11月', demand: 23500, supply: 21800 },
+    { month: '12月', demand: 24800, supply: 22800 },
   ];
 
   return (
@@ -274,28 +281,26 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
                     </CardHeader>
                     <CardContent className="space-y-3">
                       {userNewOldData.map((item) => (
-                        <div key={item.type} className="space-y-2">
-                          <div className="flex items-center justify-between">
-                            <span className="text-xs text-slate-700">{item.type}</span>
+                        <div key={item.type} className="p-3 bg-slate-50 rounded-lg">
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="text-xs font-semibold text-slate-700">{item.type}</span>
                             {item.isMax && (
                               <Badge className="bg-amber-100 text-amber-800 border-amber-300 text-xs">
                                 贡献最大
                               </Badge>
                             )}
                           </div>
-                          <div className="w-full bg-slate-200 rounded-full h-2">
-                            <div
-                              className={`h-2 rounded-full ${item.isMax ? 'bg-slate-800' : 'bg-slate-500'}`}
-                              style={{ width: `${item.value}%` }}
-                            ></div>
-                          </div>
-                          <div className="flex justify-between text-xs text-slate-500">
-                            <span>占比</span>
-                            <span className="font-medium text-slate-700">{item.value}%</span>
-                          </div>
-                          <div className="flex justify-between text-xs text-slate-500">
-                            <span>收入贡献</span>
-                            <span className="font-medium text-slate-700">{item.contribution}%</span>
+                          <div className="grid grid-cols-2 gap-2 text-xs">
+                            <div className="flex justify-between">
+                              <span className="text-slate-500">增长率</span>
+                              <span className={`font-semibold ${item.growth > 0 ? 'text-green-600' : 'text-red-600'}`}>
+                                {item.growth > 0 ? '+' : ''}{item.growth}%
+                              </span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-slate-500">收入</span>
+                              <span className="font-semibold text-slate-700">¥{item.revenue}亿</span>
+                            </div>
                           </div>
                         </div>
                       ))}
@@ -336,7 +341,7 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
                   {/* 子行业 */}
                   <Card className="border-slate-200">
                     <CardHeader className="pb-3">
-                      <CardTitle className="text-sm font-semibold text-slate-900">业务构成</CardTitle>
+                      <CardTitle className="text-sm font-semibold text-slate-900">子行业</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-2">
                       {subIndustryData.map((item) => (
@@ -421,7 +426,7 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
                       <strong className="text-white">地域分布：</strong>一线城市贡献45%收入，新一线城市增速达28%，可重点拓展。
                     </p>
                     <p>
-                      <strong className="text-white">业务构成：</strong>核心业务贡献52%，应保持核心优势，同时发展衍生服务。
+                      <strong className="text-white">子行业：</strong>核心业务贡献52%，应保持核心优势，同时发展衍生服务。
                     </p>
                     <p>
                       <strong className="text-white">成本优化：</strong>获客成本同比下降8.5%，建议持续优化渠道投放策略。
@@ -465,37 +470,19 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
                   </CardContent>
                 </Card>
 
-                {/* 头部公司收入柱状图 */}
-                <Card className="border-slate-200">
-                  <CardHeader>
-                    <CardTitle className="text-base font-semibold text-slate-900">TOP 5 企业收入对比</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <ResponsiveContainer width="100%" height={300}>
-                      <BarChart data={companyBarData}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                        <XAxis dataKey="name" stroke="#64748b" fontSize={12} />
-                        <YAxis stroke="#64748b" fontSize={12} />
-                        <Tooltip />
-                        <Bar dataKey="revenue" name="收入（亿）" fill="#0f172a" />
-                      </BarChart>
-                    </ResponsiveContainer>
-                  </CardContent>
-                </Card>
-
                 {/* TOP企业列表 */}
                 <Card className="border-slate-200">
                   <CardHeader>
-                    <CardTitle className="text-base font-semibold text-slate-900">TOP 5 付费企业详情</CardTitle>
+                    <CardTitle className="text-base font-semibold text-slate-900">TOP 20 付费企业详情</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="space-y-3">
+                    <div className="space-y-2">
                       {topCompanies.map((item) => (
-                        <div key={item.rank} className="flex items-center justify-between p-4 bg-slate-50 rounded-lg">
-                          <div className="flex items-center gap-4">
+                        <div key={item.rank} className="flex items-center justify-between p-3 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors">
+                          <div className="flex items-center gap-3">
                             <div
-                              className={`w-8 h-8 rounded flex items-center justify-center text-sm font-bold text-white ${
-                                item.rank <= 3 ? 'bg-slate-800' : 'bg-slate-500'
+                              className={`w-7 h-7 rounded flex items-center justify-center text-xs font-bold text-white ${
+                                item.rank <= 3 ? 'bg-slate-800' : item.rank <= 10 ? 'bg-blue-600' : 'bg-slate-500'
                               }`}
                             >
                               {item.rank}
@@ -505,14 +492,16 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
                               <div className="text-xs text-slate-500">{item.scale}</div>
                             </div>
                           </div>
-                          <div className="flex items-center gap-6">
+                          <div className="flex items-center gap-4">
                             <div className="text-right">
                               <div className="text-xs text-slate-600">收入</div>
                               <div className="text-sm font-semibold text-slate-900">¥{item.revenue}亿</div>
                             </div>
                             <div className="text-right">
                               <div className="text-xs text-slate-600">增长</div>
-                              <div className="text-xs font-semibold text-green-600">+{item.growth}%</div>
+                              <div className={`text-xs font-semibold ${item.growth > 0 ? 'text-green-600' : 'text-red-600'}`}>
+                                {item.growth > 0 ? '+' : ''}{item.growth}%
+                              </div>
                             </div>
                           </div>
                         </div>
@@ -559,16 +548,16 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
                 <div className="grid grid-cols-2 gap-4">
                   <Card className="border-slate-200">
                     <CardContent className="p-6">
-                      <div className="text-xs text-slate-600 mb-1">岗位发布数（需求）</div>
+                      <div className="text-xs text-slate-600 mb-1">需求（岗位发布数）</div>
                       <div className="text-3xl font-bold text-slate-900 mb-2">24.8K</div>
                       <div className="text-xs text-green-600">↑ 12.3% 环比</div>
                     </CardContent>
                   </Card>
                   <Card className="border-slate-200">
                     <CardContent className="p-6">
-                      <div className="text-xs text-slate-600 mb-1">Boss查看率（供给）</div>
-                      <div className="text-3xl font-bold text-slate-900 mb-2">6.5</div>
-                      <div className="text-xs text-slate-500">人均查看数</div>
+                      <div className="text-xs text-slate-600 mb-1">供给（活跃企业数）</div>
+                      <div className="text-3xl font-bold text-slate-900 mb-2">22.8K</div>
+                      <div className="text-xs text-green-600">↑ 8.7% 环比</div>
                     </CardContent>
                   </Card>
                 </div>
@@ -583,18 +572,23 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
                       <LineChart data={marketData}>
                         <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                         <XAxis dataKey="month" stroke="#64748b" fontSize={12} />
-                        <YAxis stroke="#64748b" fontSize={12} yAxisId="left" />
-                        <YAxis stroke="#64748b" fontSize={12} yAxisId="right" orientation="right" />
+                        <YAxis stroke="#64748b" fontSize={12} />
                         <Tooltip />
-                        <Bar dataKey="jobPosts" name="岗位发布数" fill="#1e40af" yAxisId="left" />
                         <Line
                           type="monotone"
-                          dataKey="bossViewRate"
-                          name="Boss查看率"
+                          dataKey="demand"
+                          name="需求"
                           stroke="#0f172a"
                           strokeWidth={2}
-                          yAxisId="right"
                           dot={{ fill: '#0f172a' }}
+                        />
+                        <Line
+                          type="monotone"
+                          dataKey="supply"
+                          name="供给"
+                          stroke="#1e40af"
+                          strokeWidth={2}
+                          dot={{ fill: '#1e40af' }}
                         />
                       </LineChart>
                     </ResponsiveContainer>
