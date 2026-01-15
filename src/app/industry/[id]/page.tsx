@@ -172,10 +172,10 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
   ];
 
   const companyPieData = [
-    { name: 'TOP 5', value: 35, color: '#1e3a5f' },
-    { name: 'TOP 6-20', value: 43, color: '#2d5a27' },
-    { name: 'TOP 21-50', value: 15, color: '#d97706' },
-    { name: '其他', value: 7, color: '#6b7280' },
+    { name: 'TOP 5', value: 35, color: '#0f172a' },
+    { name: 'TOP 6-20', value: 43, color: '#1e40af' },
+    { name: 'TOP 21-50', value: 15, color: '#3b82f6' },
+    { name: '其他', value: 7, color: '#94a3b8' },
   ];
 
   const companyBarData = [
@@ -477,7 +477,7 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
                         <XAxis dataKey="name" stroke="#64748b" fontSize={12} />
                         <YAxis stroke="#64748b" fontSize={12} />
                         <Tooltip />
-                        <Bar dataKey="revenue" name="收入（亿）" fill="#1e3a5f" />
+                        <Bar dataKey="revenue" name="收入（亿）" fill="#0f172a" />
                       </BarChart>
                     </ResponsiveContainer>
                   </CardContent>
@@ -586,15 +586,15 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
                         <YAxis stroke="#64748b" fontSize={12} yAxisId="left" />
                         <YAxis stroke="#64748b" fontSize={12} yAxisId="right" orientation="right" />
                         <Tooltip />
-                        <Bar dataKey="jobPosts" name="岗位发布数" fill="#3b82f6" yAxisId="left" />
+                        <Bar dataKey="jobPosts" name="岗位发布数" fill="#1e40af" yAxisId="left" />
                         <Line
                           type="monotone"
                           dataKey="bossViewRate"
                           name="Boss查看率"
-                          stroke="#10b981"
+                          stroke="#0f172a"
                           strokeWidth={2}
                           yAxisId="right"
-                          dot={{ fill: '#10b981' }}
+                          dot={{ fill: '#0f172a' }}
                         />
                       </LineChart>
                     </ResponsiveContainer>

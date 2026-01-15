@@ -20,12 +20,12 @@ const industryData = [
   { id: 10, name: '人工智能', yoy: 45.8, qoq: 18.3, revenue: 280, category: 'star' },
 ];
 
-// 麦肯锡风格配色
+// 麦肯锡风格配色（蓝白黑）
 const colors = {
-  star: '#1e3a5f',
-  cashcow: '#2d5a27',
-  problem: '#d97706',
-  dog: '#6b7280',
+  star: '#0f172a',      // 深蓝 - 明星
+  cashcow: '#1e40af',   // 蓝色 - 现金牛
+  problem: '#3b82f6',   // 亮蓝 - 问题
+  dog: '#94a3b8',       // 蓝灰 - 瘦狗
 };
 
 const categoryNames = {
@@ -43,6 +43,38 @@ export default function IndustryAnalysisPage() {
           <h1 className="text-2xl font-bold text-slate-900 mb-1">行业收入分析</h1>
           <p className="text-slate-600 text-sm">BCG矩阵分析 · 点击行业查看详情</p>
         </div>
+
+        {/* 使用说明 */}
+        <Card className="border-slate-200 mb-6 bg-blue-50/30">
+          <CardHeader>
+            <CardTitle className="text-base font-semibold text-slate-900">使用说明</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+              <div className="flex items-start gap-2">
+                <div className="w-6 h-6 rounded-full bg-blue-900 text-white flex items-center justify-center flex-shrink-0 text-xs font-medium">1</div>
+                <div>
+                  <div className="font-medium text-slate-900">查看BCG矩阵</div>
+                  <div className="text-slate-600 text-xs mt-1">通过二维矩阵图了解各行业的同比和环比增长情况</div>
+                </div>
+              </div>
+              <div className="flex items-start gap-2">
+                <div className="w-6 h-6 rounded-full bg-blue-900 text-white flex items-center justify-center flex-shrink-0 text-xs font-medium">2</div>
+                <div>
+                  <div className="font-medium text-slate-900">选择行业</div>
+                  <div className="text-slate-600 text-xs mt-1">在下方列表中点击任意行业，查看详细分析数据</div>
+                </div>
+              </div>
+              <div className="flex items-start gap-2">
+                <div className="w-6 h-6 rounded-full bg-blue-900 text-white flex items-center justify-center flex-shrink-0 text-xs font-medium">3</div>
+                <div>
+                  <div className="font-medium text-slate-900">深入分析</div>
+                  <div className="text-slate-600 text-xs mt-1">查看维度拆分、头部公司、市场供需及AI解读</div>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
 
         {/* BCG矩阵图 */}
         <Card className="border-slate-200 mb-6">
@@ -124,11 +156,11 @@ export default function IndustryAnalysisPage() {
         <Card className="border-slate-200">
           <CardHeader>
             <CardTitle className="text-lg font-semibold text-slate-900">主要行业列表</CardTitle>
-            <CardDescription className="text-xs text-slate-500">包含10个主要行业，点击查看详细分析</CardDescription>
+            <CardDescription className="text-xs text-slate-500">精选3个重点行业，点击查看详细分析</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-2">
-              {industryData.map((item) => (
+              {industryData.slice(0, 3).map((item) => (
                 <Link
                   key={item.id}
                   href={`/industry/${item.id}`}
