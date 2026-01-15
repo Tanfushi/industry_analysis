@@ -572,7 +572,8 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
                       <LineChart data={marketData}>
                         <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                         <XAxis dataKey="month" stroke="#64748b" fontSize={12} />
-                        <YAxis stroke="#64748b" fontSize={12} />
+                        <YAxis stroke="#64748b" fontSize={12} yAxisId="left" />
+                        <YAxis stroke="#64748b" fontSize={12} yAxisId="right" orientation="right" />
                         <Tooltip />
                         <Line
                           type="monotone"
@@ -580,6 +581,7 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
                           name="需求"
                           stroke="#0f172a"
                           strokeWidth={2}
+                          yAxisId="left"
                           dot={{ fill: '#0f172a' }}
                         />
                         <Line
@@ -588,6 +590,7 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
                           name="供给"
                           stroke="#1e40af"
                           strokeWidth={2}
+                          yAxisId="right"
                           dot={{ fill: '#1e40af' }}
                         />
                       </LineChart>
